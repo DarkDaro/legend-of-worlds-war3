@@ -25,8 +25,11 @@
     .header-nav {
         display: none;
         flex-direction: column;
+        /* десктопный wrap переносит хвост списка во вторую колонку за
+           краем панели — на мобильном столбец всегда один */
+        flex-wrap: nowrap;
         gap: 2px;
-        padding: 10px 8px;
+        padding: 10px 8px 16px;
         border-top: 1px solid var(--steel-deep);
     }
     .header-nav.hamburger-open {
@@ -47,7 +50,8 @@
         border: 1px solid var(--steel-deep);
         border-radius: 18px;
         box-shadow: 0 8px 32px rgba(var(--black-rgb), 0.4);
-        max-height: calc(100vh - 96px);
+        /* нижний запас: 100vh-96 упирался панелью в самый низ экрана */
+        max-height: calc(100vh - 120px);
         overflow-y: auto;
     }
     /* открытое меню блокирует скролл страницы, иначе панель,
@@ -61,6 +65,11 @@
         padding: 9px 14px;
         font-size: 0.85rem;
         min-height: 40px;
+    }
+    /* запас под последним пунктом: chromium не включает padding-bottom
+       flex-контейнера в скролл-область — у владельца низ списка обрезался */
+    .header-nav .nav-link:last-child {
+        margin-bottom: 12px;
     }
 }
 
