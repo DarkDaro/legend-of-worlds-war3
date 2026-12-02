@@ -5594,8 +5594,8 @@ transition-duration: calc(var(--anim-speed, 1) * 0.15s), calc(var(--anim-speed, 
     .header-nav {
         display: none;
         flex-direction: column;
-        gap: 4px;
-        padding: 12px 10px;
+        gap: 2px;
+        padding: 10px 8px;
         border-top: 1px solid var(--steel-deep);
     }
     .header-nav.hamburger-open {
@@ -5608,21 +5608,28 @@ transition-duration: calc(var(--anim-speed, 1) * 0.15s), calc(var(--anim-speed, 
         left: 0;
         right: 0;
         z-index: 1500;
-        background: rgba(var(--surface-rgb), 0.95);
-        backdrop-filter: blur(var(--surface-blur-soft));
-        -webkit-backdrop-filter: blur(var(--surface-blur-soft));
+        background: rgb(var(--surface-rgb));
+        /* под прозрачной подложкой меню расплывалось над контентом —
+           стало непрозрачным, блюр не нужен */
+        /* backdrop-filter: blur(var(--surface-blur-soft));
+           -webkit-backdrop-filter: blur(var(--surface-blur-soft)); */
         border: 1px solid var(--steel-deep);
         border-radius: 18px;
         box-shadow: 0 8px 32px rgba(var(--black-rgb), 0.4);
-        max-height: calc(100vh - 110px);
+        max-height: calc(100vh - 96px);
         overflow-y: auto;
+    }
+    /* открытое меню блокирует скролл страницы, иначе панель,
+       приросшая к шапке, уезжает вместе со страницей */
+    body.menu-open {
+        overflow: hidden;
     }
     .header-nav .nav-link {
         width: 100%;
         text-align: center;
-        padding: 12px 16px;
-        font-size: 0.9rem;
-        min-height: 44px;
+        padding: 9px 14px;
+        font-size: 0.85rem;
+        min-height: 40px;
     }
 }
 

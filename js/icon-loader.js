@@ -116,25 +116,29 @@
         btn.innerHTML = '<span></span><span></span><span></span>';
         nav.parentNode.insertBefore(btn, nav);
 
+        // Открытие/закрытие: класс на панель + блокировка скролла страницы
+        function setMenu(open) {
+            btn.classList.toggle('open', open);
+            nav.classList.toggle('hamburger-open', open);
+            document.body.classList.toggle('menu-open', open);
+        }
+
         // Клик по гамбургеру
         btn.addEventListener('click', function() {
-            btn.classList.toggle('open');
-            nav.classList.toggle('hamburger-open');
+            setMenu(!nav.classList.contains('hamburger-open'));
         });
 
         // Клик по ссылке — закрываем меню
         nav.querySelectorAll('.nav-link').forEach(function(link) {
             link.addEventListener('click', function() {
-                btn.classList.remove('open');
-                nav.classList.remove('hamburger-open');
+                setMenu(false);
             });
         });
 
         // Клик вне меню — закрываем
         document.addEventListener('click', function(e) {
             if (!e.target.closest('.hamburger-btn') && !e.target.closest('.header-nav')) {
-                btn.classList.remove('open');
-                nav.classList.remove('hamburger-open');
+                setMenu(false);
             }
         });
     }
